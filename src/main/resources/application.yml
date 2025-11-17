@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: forty-nexus
+  datasource:
+    url: jdbc:mysql://${DATABASE_HOST:localhost}:${DATABASE_PORT:3309}/fortinexusdb
+    username: "${DATABASE_USERNAME:root}"
+    password: "${DATABASE_PASSWORD:root}"
+server:
+  port: 8082
+fathom-service:
+  base-url: "${FATHOM_BASE_URL:http://localhost:8080/api/v1}"
+prompt-service:
+  base-url: "${FATHOM_BASE_URL:http://localhost:8081/api/v1}"
+webhook:
+  secret: "${WEBHOOK_SECRET:whsec_YU1f+Ig26li0T/6oGGtHRQcjVLPrHBIo}"
