@@ -21,6 +21,10 @@ public class AssetRegistryDao {
         assetRegistryRepository.save(asset);
     }
 
+    public void saveAll(List<AssetRegistry> assets) {
+        assetRegistryRepository.saveAll(assets);
+    }
+
     public void deleteAsset(Long id) {
         assetRegistryRepository.deleteById(id);
     }

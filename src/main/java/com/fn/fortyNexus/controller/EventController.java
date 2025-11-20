@@ -7,14 +7,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v1/events")
 @RequiredArgsConstructor
 @Slf4j
 public class EventController {
 
     private final IEventService iEventService;
 
-    @PostMapping("/new-meeting-event")
+    @PostMapping("/new-meeting")
     public ResponseEntity<?> newMeetingEvent(
             @RequestBody Object payload,
             @RequestHeader("webhook-id") String webhookId,

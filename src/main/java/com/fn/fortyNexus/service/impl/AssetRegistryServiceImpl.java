@@ -8,6 +8,7 @@ import com.fn.fortyNexus.entity.AssetRegistry;
 import com.fn.fortyNexus.repository.AssetRegistryRepository;
 import com.fn.fortyNexus.service.IAssetRegistryService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,6 +23,14 @@ public class AssetRegistryServiceImpl implements IAssetRegistryService {
     public AssetRegistryResponse createAssetRegistries(AssetRegistryRequest request) {
         // TODO: map and persist records in db
         return null;
+    }
+
+    @Override
+    public AssetRegistry createAssetRegistry(AssetRegistryDto assetRegistryDto) {
+        AssetRegistry asset = new AssetRegistry();
+        BeanUtils.copyProperties(assetRegistryDto, asset);
+        assetRegistryDao.save(asset);
+        return asset;
     }
 
     @Override

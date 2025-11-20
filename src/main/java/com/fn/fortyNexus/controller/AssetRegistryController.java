@@ -1,5 +1,6 @@
 package com.fn.fortyNexus.controller;
 
+import com.fn.fortyNexus.dto.AssetRegistryDto;
 import com.fn.fortyNexus.dto.AssetRegistryRequest;
 import com.fn.fortyNexus.dto.AssetRegistryResponse;
 import com.fn.fortyNexus.entity.AssetRegistry;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/v1/asset-registry")
 @RequiredArgsConstructor
@@ -20,8 +22,14 @@ public class AssetRegistryController {
     private final IAssetRegistryService iAssetRegistryService;
 
     @PostMapping("/assets")
-    public ResponseEntity<?> createAssets(AssetRegistryRequest request) {
+    public ResponseEntity<?> createAssets(@RequestBody AssetRegistryRequest request) {
         AssetRegistryResponse response = iAssetRegistryService.createAssetRegistries(request);
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/asset")
+    public ResponseEntity<?> createAsset(@RequestBody AssetRegistryDto request) {
+        AssetRegistry response = iAssetRegistryService.createAssetRegistry(request);
         return ResponseEntity.ok(response);
     }
 
@@ -48,9 +56,8 @@ public class AssetRegistryController {
 
     // DELETE
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteAsset(@PathVariable Long id) {
+    public void deleteAsset(@PathVariable Long id) {
         iAssetRegistryService.deleteAsset(id);
-        return ResponseEntity.ok("Asset deleted successfully.");
     }
 
     // TODO: need to handle exceptions and flows properly
