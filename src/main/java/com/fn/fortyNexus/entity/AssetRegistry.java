@@ -3,6 +3,9 @@ package com.fn.fortyNexus.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "asset_registry")
 @Data
@@ -32,4 +35,12 @@ public class AssetRegistry {
     private String integrity;
     private String availability;
     private String backup;
+
+    @ManyToMany
+    @JoinTable(
+            name = "asset_risk_mapping",
+            joinColumns = @JoinColumn(name = "asset_id"),
+            inverseJoinColumns = @JoinColumn(name = "risk_id")
+    )
+    private Set<Risk> risks = new HashSet<>();
 }
